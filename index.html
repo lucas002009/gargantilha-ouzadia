@@ -336,7 +336,11 @@ function toShapes(path){
     else if(c.type==="Q")sp.quadraticCurveTo(c.x1,-c.y1,c.x,-c.y);
     else if(c.type==="C")sp.bezierCurveTo(c.x1,-c.y1,c.x2,-c.y2,c.x,-c.y);
   }
-  return sp.toShapes(true);
+  /* o sentido dos contornos varia entre fontes (TrueType x CFF); escolhe a leitura em que
+     o corpo da letra é sólido e os "olhos" (e, a, o) são furos: a de maior área preenchida */
+  const filled=shapes=>shapes.reduce((t,s)=>t+Math.abs(THREE.ShapeUtils.area(s.getPoints()))-s.holes.reduce((h,o)=>h+Math.abs(THREE.ShapeUtils.area(o.getPoints())),0),0);
+  const a=sp.toShapes(false),b=sp.toShapes(true);
+  return filled(a)>=filled(b)?a:b;
 }
 
 /* ---- pavê: máscara do nome + mapa de distância + empacotamento de círculos ---- */
