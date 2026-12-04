@@ -42,7 +42,10 @@ nav a:hover{opacity:1;color:var(--gold)}
 .stage.ready .fallback{display:none}
 .hint{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;justify-content:space-between;gap:12px;color:#e9e2cc;font-size:14px;pointer-events:none}
 .hint b{font-weight:500;color:var(--gold)}
-.zoom{position:absolute;top:12px;right:12px;z-index:3;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,162,79,.6);background:rgba(8,36,27,.7);color:#f2ecdc;font:500 14px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.tools{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
+.zoom{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,162,79,.6);background:rgba(8,36,27,.7);color:#f2ecdc;font:500 14px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.zoom:disabled{opacity:.6;cursor:progress}.zoom.on{background:var(--gold);color:var(--green2);border-color:var(--gold)}
+.stage.photo .status{top:auto;bottom:44px}
 .zoom:hover{border-color:var(--gold);color:#fff}.zoom:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .status{position:absolute;top:14px;left:16px;z-index:2;color:#e9e2cc;font-size:14px}
 .panel{display:flex;flex-direction:column;gap:20px}
@@ -123,7 +126,7 @@ body{padding-bottom:70px}.panel h1{order:-1}}
   <div class="stage" id="stage" aria-label="Pré-visualização em 3D da gargantilha">
     <div class="status" id="status">Preparando a prévia 3D…</div>
     <div class="fallback"><span id="fbName">Helena</span></div>
-    <button class="zoom" id="zoom" type="button" aria-pressed="false">Ver de perto</button>
+    <div class="tools"><button class="zoom" id="zoom" type="button" aria-pressed="false">Ver de perto</button><button class="zoom" id="photo" type="button" aria-pressed="false" hidden>Foto realista</button></div>
     <div class="hint"><span>Arraste para girar a peça</span><span>Largura aprox. <b id="widthMm">—</b></span></div>
   </div>
 
@@ -280,10 +283,9 @@ update();
 }
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/","opentype":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/","opentype":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js","three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
-import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import * as opentype from "opentype";
 
@@ -298,11 +300,22 @@ async function getFont(id){
 /* ---- cena ---- */
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
 stage.prepend(renderer.domElement);
 const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new RoomEnvironment(),0.03).texture;
+/* estúdio de fotografia de joias: fundo escuro, softbox grande em cima, duas tiras laterais,
+   rebatedor quente embaixo e alguns pontos de luz pequenos que fazem as pedras faiscarem */
+const ENV=(()=>{const W=1024,H=512,a=new Float32Array(W*H*4),D=Math.PI/180;
+  const lights=[[90,48,46,16,7,[1,1,1]],[150,8,9,34,5,[1,1,1]],[30,8,9,34,5,[1,1,1]],[90,-22,30,7,1.6,[1,.9,.75]],[90,8,24,9,2.2,[1,1,1]],[-90,22,26,22,2.4,[1,1,1]],
+    [118,30,2.2,2.2,40,[1,1,1]],[62,26,2,2,40,[1,1,1]],[96,62,2,2,34,[1,1,1]],[78,-6,1.8,1.8,26,[1,1,1]]];
+  const sm=(e0,e1,x)=>{const t=Math.min(Math.max((x-e0)/(e1-e0),0),1);return t*t*(3-2*t)};
+  for(let y=0;y<H;y++){const lat=((y+.5)/H-.5)*180;for(let x=0;x<W;x++){const lon=((x+.5)/W)*360-180,i=(y*W+x)*4;
+    const g=.04+.06*Math.max(0,Math.sin(lat*D));let r=g,gg=g,b=g*1.08;
+    for(const [lo,la,hw,hh,k,c] of lights){let dl=Math.abs(lon-lo);if(dl>180)dl=360-dl;const f=(1-sm(hw*.8,hw,dl))*(1-sm(hh*.8,hh,Math.abs(lat-la)));if(f>0){r+=k*f*c[0];gg+=k*f*c[1];b+=k*f*c[2]}}
+    a[i]=r;a[i+1]=gg;a[i+2]=b;a[i+3]=1}}
+  const t=new THREE.DataTexture(a,W,H,THREE.RGBAFormat,THREE.FloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t})();
+scene.environment=pmrem.fromEquirectangular(ENV).texture;
 const key=new THREE.DirectionalLight(0xfff3dd,2.2);key.position.set(-80,120,160);scene.add(key);
 const rim=new THREE.DirectionalLight(0xbfe6ff,1.2);rim.position.set(120,-40,80);scene.add(rim);
 const camera=new THREE.PerspectiveCamera(28,1,1,5000);
@@ -317,14 +330,19 @@ const METAL={
   ouro:()=>new THREE.MeshPhysicalMaterial({color:0xf0bf68,metalness:1,roughness:.18,clearcoat:.3})
 };
 function stoneMat(kind){
-  /* facetas espelhadas com contraste claro/escuro, como uma pedra lapidada vista de cima */
-  return new THREE.MeshPhysicalMaterial({color:kind==="moissanite"?0xf3f7ff:0xeef3fa,metalness:.92,roughness:.02,flatShading:true,envMapIntensity:kind==="moissanite"?3.2:2.6,
-    iridescence:kind==="moissanite"?1:.25,iridescenceIOR:2.2,iridescenceThicknessRange:[200,900],clearcoat:1,clearcoatRoughness:0});
+  /* ao vivo: facetas espelhadas (claro/escuro) com brilho colorido, que é como uma pedra lapidada aparece de cima.
+     A refração de verdade fica para a foto realista: em tempo real a pedra "enxergaria" o metal por baixo e ficaria da cor do banho */
+  const mo=kind==="moissanite";
+  const m=new THREE.MeshPhysicalMaterial({color:mo?0xf4f8ff:0xeef3fa,metalness:.9,roughness:0,flatShading:true,envMapIntensity:mo?4.2:3.4,
+    iridescence:mo?1:.35,iridescenceIOR:2.2,iridescenceThicknessRange:[200,900],clearcoat:1,clearcoatRoughness:0});
+  return m;
 }
 /* lapidação brilhante simplificada: mesa, coroa, cintura e pavilhão */
-const stoneGeo=new THREE.LatheGeometry([new THREE.Vector2(0,-.9),new THREE.Vector2(1,-.04),new THREE.Vector2(1,.04),new THREE.Vector2(.78,.22),new THREE.Vector2(.55,.36),new THREE.Vector2(0,.36)],8);
+const stoneGeo=new THREE.LatheGeometry([new THREE.Vector2(0,-.86),new THREE.Vector2(.42,-.5),new THREE.Vector2(1,-.03),new THREE.Vector2(1,.03),new THREE.Vector2(.8,.2),new THREE.Vector2(.56,.33),new THREE.Vector2(0,.33)],16);
 stoneGeo.rotateX(Math.PI/2);stoneGeo.userData.keep=true;
 /* elo da veneziana (V12): quadro quadrado de fio quadrado; os elos se encaixam alternando 90° */
+/* garra: gotinha de metal que prende a borda da pedra */
+const prongGeo=new THREE.SphereGeometry(1,10,8);prongGeo.scale(1,1,.8);prongGeo.userData.keep=true;
 const LINK=(()=>{const r=2.9,tube=.8;const geo=new THREE.TorusGeometry(r,tube,4,4);geo.rotateZ(Math.PI/4);geo.userData.keep=true;return{geo,pitch:2.5}})();
 
 /* ---- contorno das letras -> formas 3D ---- */
@@ -344,7 +362,7 @@ function toShapes(path){
 }
 
 /* ---- pavê: máscara do nome + mapa de distância + empacotamento de círculos ---- */
-const K=3,PAD=8,R_MAX=3.4,R_MIN=1.15,GAP=.3,EDGE=.85,BRIDGE=5.5;
+const K=3,PAD=8,R_MAX=2.4,R_MIN=.95,GAP=.3,EDGE=.65,BRIDGE=5.5,PRONG=.34;
 /* peça única: acha as partes soltas (letra não ligada, espaço, pingo do i, acento) e solda cada uma
    ao conjunto pelo caminho mais curto. Busca em largura a partir de tudo que já está ligado. */
 function bridgesFor(mask,W,H){
@@ -403,9 +421,16 @@ function pave(path,bb){
     if(!ok)continue;
     const s={px,py,r};stones.push(s);const k=gx+","+gy;(grid.get(k)||grid.set(k,[]).get(k)).push(s);
   }
+  /* garras: 4 por pedra na borda; garras vizinhas que caem no mesmo lugar viram uma só (como no pavê de verdade) */
+  const prongs=[],pg=new Map(),pc=K*1;
+  stones.forEach((s,n)=>{for(let k=0;k<4;k++){const t=n*.83+k*Math.PI/2,x=s.px+Math.cos(t)*(s.r+.06)*K,y=s.py+Math.sin(t)*(s.r+.06)*K,xi=Math.round(x),yi=Math.round(y);
+    if(xi<0||yi<0||xi>=W||yi>=H||d[yi*W+xi]<K*.7)continue;
+    const gx=Math.floor(x/cell),gy=Math.floor(y/cell);let ok=true;
+    for(let u=-1;u<=1&&ok;u++)for(let v=-1;v<=1&&ok;v++)for(const o of grid.get((gx+u)+","+(gy+v))||[])if(o!==s&&Math.hypot(o.px-x,o.py-y)<(o.r-.05)*K){ok=false;break}
+    if(!ok)continue;const key=Math.round(x/pc)+","+Math.round(y/pc);if(pg.has(key))continue;pg.set(key,1);prongs.push({x:x/K-PAD+bb.x1,y:y/K-PAD+bb.y1})}});
   /* pontos para prender a corrente: pixel preenchido mais à esquerda e mais à direita */
   const edge=dir=>{for(let x=dir>0?0:W-1;x>=0&&x<W;x+=dir){let best=-1;for(let y=0;y<H;y++)if(d[y*W+x]>=K*1.5){best=y;break}if(best>=0)return{x:x/K-PAD+bb.x1,y:(best+K*1.5)/K-PAD+bb.y1}}return{x:bb.x1,y:bb.y1}};
-  return{stones:stones.map(s=>({x:s.px/K-PAD+bb.x1,y:s.py/K-PAD+bb.y1,r:s.r})),bridges,left:edge(1),right:edge(-1)};
+  return{stones:stones.map(s=>({x:s.px/K-PAD+bb.x1,y:s.py/K-PAD+bb.y1,r:s.r})),prongs,bridges,left:edge(1),right:edge(-1)};
 }
 /* ponte soldada como forma 3D: cápsula de largura BRIDGE entre os dois pontos (y da fonte invertido) */
 function capsule([x1,y1,x2,y2,bw]){
@@ -417,7 +442,40 @@ function capsule([x1,y1,x2,y2,bw]){
 
 let building=0,close=false;
 const zoomBtn=document.getElementById("zoom");
-zoomBtn.addEventListener("click",()=>{close=!close;zoomBtn.textContent=close?"Ver peça inteira":"Ver de perto";zoomBtn.setAttribute("aria-pressed",String(close));build.fit?.()});
+zoomBtn.addEventListener("click",()=>{close=!close;zoomBtn.textContent=close?"Ver peça inteira":"Ver de perto";zoomBtn.setAttribute("aria-pressed",String(close));build.fit?.();ptCam()});
+
+/* ---- foto realista: path tracing no próprio navegador (luz rebatendo e atravessando as pedras de verdade) ---- */
+const photoBtn=document.getElementById("photo"),PHOTO_SAMPLES=120;let photo=null;
+function ptCam(){if(photo){photo.pt.updateCamera();photo.t=performance.now()}}
+if(renderer.capabilities.isWebGL2)photoBtn.hidden=false;
+function stopPhoto(msg){
+  if(photo){try{photo.pt.dispose()}catch(e){/* dispose da 0.0.23 tem um bug no quad final; o resto já foi liberado */}photo.ps.traverse(o=>{if(o.userData.own)o.geometry.dispose()});photo=null}
+  photoBtn.textContent="Foto realista";photoBtn.classList.remove("on");photoBtn.setAttribute("aria-pressed","false");photoBtn.disabled=false;
+  stage.classList.remove("photo");status.textContent=msg||"";if(msg)setTimeout(()=>{if(status.textContent===msg)status.textContent=""},5000);
+}
+async function startPhoto(){
+  photoBtn.disabled=true;status.textContent="Montando o estúdio…";
+  try{
+    const [{WebGLPathTracer},{mergeGeometries}]=await Promise.all([import("three-gpu-pathtracer"),import("three/addons/utils/BufferGeometryUtils.js")]);
+    root.updateMatrixWorld(true);
+    const ps=new THREE.Scene();ps.environment=ENV;ps.add(key.clone(),rim.clone());
+    const mm=new THREE.Matrix4();
+    root.traverse(o=>{if(!o.isMesh)return;let c;
+      if(o.isInstancedMesh){if(!o.count)return;const parts=[];
+        /* facetas de verdade: sem vértices compartilhados, cada face com a própria normal */
+        const base=o.material.flatShading?o.geometry.toNonIndexed():o.geometry.clone();if(o.material.flatShading)base.computeVertexNormals();
+        for(let i=0;i<o.count;i++){o.getMatrixAt(i,mm);parts.push(base.clone().applyMatrix4(mm.premultiply(o.matrixWorld)))}base.dispose();
+        c=new THREE.Mesh(mergeGeometries(parts),o.material);c.userData.own=true;parts.forEach(g=>g.dispose())}
+      else{c=new THREE.Mesh(o.geometry,o.material);o.matrixWorld.decompose(c.position,c.quaternion,c.scale)}
+      ps.add(c)});
+    const pt=new WebGLPathTracer(renderer);
+    pt.bounces=5;pt.transmissiveBounces=6;pt.filterGlossyFactor=.5;pt.minSamples=1;pt.renderDelay=0;pt.fadeDuration=400;pt.tiles.set(3,3);pt.renderScale=Math.min(1,1.4/renderer.getPixelRatio());
+    pt.setScene(ps,camera);
+    photo={pt,ps,t:performance.now()};
+    photoBtn.textContent="Voltar ao 3D";photoBtn.classList.add("on");photoBtn.setAttribute("aria-pressed","true");photoBtn.disabled=false;stage.classList.add("photo");
+  }catch(err){console.error(err);stopPhoto("A foto realista não roda neste aparelho. Seguimos com o 3D.")}
+}
+photoBtn.addEventListener("click",()=>photo?stopPhoto():startPhoto());
 async function build(cfg){
   const my=++building,name=(cfg.nome||"").trim();
   if(!name)return;
@@ -425,12 +483,13 @@ async function build(cfg){
   status.textContent="Cravando as pedras…";
   await new Promise(r=>setTimeout(r,16));
   const path=font.getPath(name,0,0,100),bb=path.getBoundingBox();
-  const {stones,bridges,left,right}=pave(path,bb);if(my!==building)return;
+  const {stones,prongs,bridges,left,right}=pave(path,bb);if(my!==building)return;
   const shapes=font.getPaths(name,0,0,100).flatMap(toShapes).concat(bridges.map(capsule));
 
   for(const o of [...root.children]){root.remove(o);o.traverse(n=>{if(n.geometry&&!n.geometry.userData.keep)n.geometry.dispose();[].concat(n.material||[]).forEach(m=>m.dispose())})}
-  const DEPTH=5,BT=1;
-  const body=new THREE.ExtrudeGeometry(shapes,{depth:DEPTH,bevelEnabled:true,bevelThickness:BT,bevelSize:.6,bevelSegments:3,curveSegments:12});
+  /* perfil arredondado: chanfro em quarto de círculo, como metal polido */
+  const DEPTH=4.4,BT=1.5;
+  const body=new THREE.ExtrudeGeometry(shapes,{depth:DEPTH,bevelEnabled:true,bevelThickness:BT,bevelSize:1.25,bevelSegments:6,curveSegments:14});
   const face=cfg.banho==="mix"?METAL.rodio():METAL[cfg.banho==="ouro"?"ouro":cfg.banho==="rodio"?"rodio":"prata"]();
   const side=cfg.banho==="mix"||cfg.banho==="ouro"?METAL.ouro():face;
   root.add(new THREE.Mesh(body,[face,side]));
@@ -438,6 +497,9 @@ async function build(cfg){
   const inst=new THREE.InstancedMesh(stoneGeo,stoneMat(cfg.pedra),stones.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
   stones.forEach((s,i)=>{e.set(0,0,(i*2.399)%6.28);q.setFromEuler(e);m.compose(new THREE.Vector3(s.x,-s.y,DEPTH+BT-.05*s.r),q,new THREE.Vector3(s.r,s.r,s.r));inst.setMatrixAt(i,m)});
   root.add(inst);
+  const pm=new THREE.InstancedMesh(prongGeo,face,prongs.length);
+  prongs.forEach((p,i)=>{m.compose(new THREE.Vector3(p.x,-p.y,DEPTH+BT+.08),q.identity(),new THREE.Vector3(PRONG,PRONG,PRONG));pm.setMatrixAt(i,m)});
+  root.add(pm);
 
   /* fecho + corrente veneziana subindo para fora do quadro */
   const w=bb.x2-bb.x1,top=-bb.y1,chain=side===face?face:side,mid=bb.x1+w/2,ends={};
@@ -470,7 +532,7 @@ async function build(cfg){
   /* enquadramento: nome no terço de baixo, arco da corrente visível acima */
   const h=bb.y2-bb.y1,fit=()=>{const aspect=stage.clientWidth/stage.clientHeight,tv=2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
     if(close){/* de perto: fecho direito, elos e pedras da última letra */
-      const p=ends.right.clone().add(root.position).add(new THREE.Vector3(-w*.06,w*.05,0)),d=Math.max(w*.3,60)/(tv*Math.min(aspect,1));
+      const p=ends.right.clone().add(root.position).add(new THREE.Vector3(-Math.max(w*.1,18),h*.04,0)),d=Math.max(w*.3,60)/(tv*Math.min(aspect,1));
       camera.position.set(p.x+d*.18,p.y+d*.1,d);controls.target.copy(p);controls.update();return}
     const spanH=h+w*.36,dist=Math.max((w*1.3)/(tv*aspect),spanH*1.1/tv);
     const cy=w*.36/2-h*.05;camera.position.set(0,cy+dist*.06,dist);controls.target.set(0,cy,0);controls.update()};
@@ -482,18 +544,28 @@ async function build(cfg){
   stage.classList.add("ready");status.textContent="";
 }
 
-function resize(){const W=stage.clientWidth,H=stage.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();build.fit?.()}
+function resize(){const W=stage.clientWidth,H=stage.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();build.fit?.();ptCam()}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let t0=performance.now(),dragging=false;
 controls.addEventListener("start",()=>dragging=true);controls.addEventListener("end",()=>dragging=false);
+controls.addEventListener("change",()=>ptCam());
 renderer.setAnimationLoop(now=>{
+  if(photo){
+    controls.update();const n=photo.pt.samples;
+    if(n<PHOTO_SAMPLES){photo.pt.renderSample();status.textContent="Revelando a foto · "+Math.min(99,Math.round(n/PHOTO_SAMPLES*100))+"%"}
+    else if(status.textContent)status.textContent="";
+    /* aparelho fraco: depois de compilar, se em 25 s não fechou nem 1 passada, volta ao 3D (só conta com a aba visível) */
+    if(photo.pt.isCompiling||document.hidden)photo.t=now;
+    else if(n<1&&now-photo.t>25000)stopPhoto("Este aparelho é lento para a foto realista. Seguimos com o 3D.");
+    return;
+  }
   if(!still&&!dragging)root.rotation.y=Math.sin((now-t0)/1600)*.32;
   controls.update();renderer.render(scene,camera);
 });
 
 let timer;
-const go=cfg=>{clearTimeout(timer);timer=setTimeout(()=>build(cfg).catch(err=>{status.textContent="Prévia 3D indisponível neste aparelho.";console.error(err)}),220)};
+const go=cfg=>{if(photo)stopPhoto();clearTimeout(timer);timer=setTimeout(()=>build(cfg).catch(err=>{status.textContent="Prévia 3D indisponível neste aparelho.";console.error(err)}),220)};
 addEventListener("oz-change",e=>go(e.detail));
 if(window.OZ)go(window.OZ);
 </script>
