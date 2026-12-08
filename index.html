@@ -44,12 +44,7 @@ nav a:hover{color:var(--gold)}
 .stage.ready .fallback{display:none}
 .hint{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;justify-content:space-between;gap:12px;color:var(--brown2);font-size:14px;pointer-events:none}
 .hint b{font-weight:500;color:var(--cafe)}
-.tools{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
-.zoom{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--gold-ui);background:rgba(255,255,255,.88);color:var(--ink);font:600 13px Poppins,sans-serif;letter-spacing:.03em;cursor:pointer;backdrop-filter:blur(4px)}
-.zoom:hover{background:#fff;border-color:var(--gold)}.zoom:focus-visible{outline:2px solid var(--cafe);outline-offset:2px}
-.zoom:disabled{opacity:.6;cursor:progress}.zoom.on{background:var(--grad);color:var(--cafe);border-color:transparent}
 .status{position:absolute;top:16px;left:16px;z-index:2;color:var(--brown2);font-size:14px}
-.stage.photo .status{top:auto;bottom:44px}
 .panel{display:flex;flex-direction:column;gap:20px}
 .panel h1{font-size:clamp(30px,3.2vw,42px)}
 .lead{margin:8px 0 0;color:var(--mute)}
@@ -70,7 +65,6 @@ legend em,.lbl em{font:400 14px Roboto,sans-serif;letter-spacing:0;text-transfor
 .opts input:focus-visible+.o{outline:2px solid var(--cafe);outline-offset:2px}
 .sw{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.08)}
 .s-prata{background:radial-gradient(circle at 35% 30%,#fff,#b9bec4 60%,#8d939a)}
-.s-rodio{background:radial-gradient(circle at 35% 30%,#fff,#e2e7ee 55%,#a9b3bf)}
 .s-ouro{background:radial-gradient(circle at 35% 30%,#fff4cf,#E8B145 55%,#a87a2a)}
 .incl{list-style:none;margin:0;padding:14px 18px;display:grid;gap:8px;font-size:15px;color:var(--mute);background:var(--pearl);border-radius:20px}
 .incl li{display:flex;gap:10px;align-items:baseline}.incl b{min-width:78px;font:600 13px Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cafe)}
@@ -130,14 +124,13 @@ body{padding-bottom:70px}.panel h1{order:-1}}
   <div class="stage" id="stage" aria-label="Pré-visualização em 3D da gargantilha">
     <div class="status" id="status">Preparando a prévia 3D…</div>
     <div class="fallback"><span id="fbName">Helena</span></div>
-    <div class="tools"><button class="zoom" id="zoom" type="button" aria-pressed="false">Ver de perto</button><button class="zoom" id="photo" type="button" aria-pressed="false" hidden>Foto realista</button></div>
     <div class="hint"><span>Arraste para girar a peça</span><span>Largura aprox. <b id="widthMm">—</b></span></div>
   </div>
 
   <div class="panel">
     <div>
       <h1>Gargantilha <span class="au">com o seu nome</span></h1>
-      <p class="lead">Nome manuscrito de até 12 letras, cravejado de moissanite, numa peça única com corrente veneziana. Digite e veja a joia pronta em 3D antes de pedir.</p>
+      <p class="lead">Nome manuscrito de até 12 letras, numa peça única com corrente veneziana, em prata 925 com moissanite ou em ouro 18k. Digite e veja a joia pronta em 3D antes de pedir.</p>
     </div>
     <div class="price"><strong id="total">R$ 0</strong><span id="parc">ou 7x sem juros</span></div>
 
@@ -147,8 +140,8 @@ body{padding-bottom:70px}.panel h1{order:-1}}
       <div class="err" id="err" role="status"></div>
     </div>
 
-    <fieldset><legend>Banho</legend><div class="opts" id="o-banho"></div></fieldset>
-    <ul class="incl"><li><b>Pedras</b>moissanite de 1,5 mm com certificado GRA</li><li><b>Corrente</b>veneziana de 45 cm, com extensor para 40 cm</li></ul>
+    <fieldset><legend>Opções</legend><div class="opts" id="o-banho"></div></fieldset>
+    <ul class="incl"><li id="inclPedra"><b>Pedras</b>moissanite de 1,5 mm com certificado GRA</li><li><b>Corrente</b>veneziana de 45 cm, com extensor para 40 cm</li></ul>
 
     <div class="cta"><a class="btn main" id="wa" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a><button class="btn ghost" id="copy" type="button">Copiar pedido</button></div>
     <div class="facts"><div><b>Prata 925</b>hipoalergênica</div><div><b id="prazo">—</b>produção</div><div><b>Arte aprovada</b>antes de produzir</div></div>
@@ -159,7 +152,7 @@ body{padding-bottom:70px}.panel h1{order:-1}}
   <h2>Como <span class="au">funciona</span></h2>
   <ol class="steps">
     <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#563A02"/><path d="M15 33c4-10 8-14 11-14s2 6-1 9 7-9 9-9-2 9 2 9" fill="none" stroke="#563A02" stroke-width="2.4" stroke-linecap="round"/></svg><div><h3>Escreva o nome</h3><p>Até 12 letras, com acentos. A prévia em 3D muda na hora, com as letras ligadas e as pedras no lugar.</p></div></li>
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#563A02"/><circle cx="19" cy="24" r="7" fill="#fff"/><circle cx="33" cy="24" r="7" fill="#E8B145" stroke="#563A02"/><path d="M19 36l7-6 7 6" fill="none" stroke="#563A02" stroke-width="2"/></svg><div><h3>Escolha o acabamento</h3><p>Prata pura, banho de ródio ou banho de ouro 18k. Sempre com moissanites e corrente veneziana de 45 cm, ajustável para 40 cm.</p></div></li>
+    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#563A02"/><circle cx="19" cy="24" r="7" fill="#fff"/><circle cx="33" cy="24" r="7" fill="#E8B145" stroke="#563A02"/><path d="M19 36l7-6 7 6" fill="none" stroke="#563A02" stroke-width="2"/></svg><div><h3>Escolha o acabamento</h3><p>Prata 925 com moissanite ou ouro 18k. Sempre com corrente veneziana de 45 cm, ajustável para 40 cm.</p></div></li>
     <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#563A02"/><path d="M16 35l2-6a11 11 0 1 1 4 4z" fill="none" stroke="#563A02" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 22c1 4 3 6 7 7" stroke="#563A02" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><h3>Envie pelo WhatsApp</h3><p>O pedido chega montado. Mandamos a arte final para você aprovar e só então a peça vai para a bancada.</p></div></li>
   </ol>
 </div></section>
@@ -168,14 +161,13 @@ body{padding-bottom:70px}.panel h1{order:-1}}
   <div>
     <h2>Detalhes <span class="au">da peça</span></h2>
     <table class="spec"><tbody>
-      <tr><td>Metal</td><td>Prata 925 legítima</td></tr>
+      <tr><td>Metal</td><td>prata 925 legítima ou ouro 18k</td></tr>
       <tr><td>Construção</td><td>peça única: todas as letras ligadas; pingos e acentos soldados à letra</td></tr>
       <tr><td>Fecho do pingente</td><td>olhal soldado na primeira e na última letra, com argola de ligação para a corrente</td></tr>
       <tr><td>Altura da letra maiúscula</td><td>cerca de 10 mm</td></tr>
       <tr><td>Largura do nome</td><td id="specW">varia com o nome; a prévia calcula</td></tr>
-      <tr><td>Pedras</td><td>moissanites de 1,5 mm, acompanhadas de certificado de autenticidade GRA; quantidade conforme o desenho das letras</td></tr>
+      <tr><td>Pedras</td><td>na versão em prata, moissanites de 1,5 mm, acompanhadas de certificado de autenticidade GRA; quantidade conforme o desenho das letras</td></tr>
       <tr><td>Corrente</td><td>veneziana, fina e delicada, com 45 cm e elo extensor que permite ajustar para 40 cm</td></tr>
-      <tr><td>Banho</td><td>opcional: ródio ou ouro 18k</td></tr>
     </tbody></table>
   </div>
   <div>
@@ -193,7 +185,6 @@ body{padding-bottom:70px}.panel h1{order:-1}}
   <h2>Dúvidas <span class="au">frequentes</span></h2><div class="faq">
   <details open><summary>Posso usar acento ou apelido?</summary><p>Sim. Acentos e cedilha saem normalmente. O preço vale para nomes de até 12 letras; acima disso, chame no WhatsApp para um novo orçamento.</p></details>
   <details><summary>A peça fica exatamente igual à prévia?</summary><p>A prévia mostra o desenho, a proporção e o acabamento. A distribuição final das pedras é ajustada pelo cravador, e a arte é enviada para sua aprovação antes da produção.</p></details>
-  <details><summary>Qual a diferença entre o banho de ródio e o de ouro 18k?</summary><p>O ródio deixa a peça num prateado mais frio e sofisticado, e aumenta a resistência a escurecer. No ouro 18k a peça inteira fica dourada.</p></details>
   <details><summary>Posso cancelar depois de pedir?</summary><p>Até a aprovação da arte e antes do pagamento, sim. Depois que a peça entra em produção, ela é única, feita para você, e não há troca por arrependimento.</p></details>
 </div></div></section>
 </main>
@@ -211,15 +202,15 @@ const CONFIG={
   prazo:"30 dias",         // falta definir: corridos ou úteis
   maxLetras:12,
   preco:799,               // preço único para nomes de até 12 letras
-  banho:[{id:"prata",nome:"Prata 925 (sem banho)"},{id:"rodio",nome:"Banho de ródio"},{id:"ouro",nome:"Banho de ouro 18k"}],
+  banho:[{id:"prata",nome:"Prata 925 com moissanite"},{id:"ouro",nome:"Ouro 18k"}],
   pedra:"Moissanite 1,5 mm (certificado GRA)",
   corrente:"Veneziana 45 cm, ajustável para 40 cm"
 };
 const $=id=>document.getElementById(id);
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const state={nome:"Helena",banho:"ouro"};
-try{const sv=JSON.parse(localStorage.getItem("oz-garg")||"{}");if(sv.nome)state.nome=sv.nome;if(["prata","rodio","ouro"].includes(sv.banho))state.banho=sv.banho}catch(e){}
+const state={nome:"Helena",banho:"prata"};
+try{const sv=JSON.parse(localStorage.getItem("oz-garg")||"{}");if(sv.nome)state.nome=sv.nome;if(["prata","ouro"].includes(sv.banho))state.banho=sv.banho}catch(e){}
 /* fonte, pedra e corrente são fixas: a prévia 3D usa a fonte única e moissanite */
 Object.assign(state,{fonte:"f1",pedra:"moissanite"});
 
@@ -236,13 +227,14 @@ const total=()=>CONFIG.preco;
 function pedido(){
   return ["Olá! Quero a gargantilha com nome:",
     "• Nome: "+state.nome.trim(),
-    "• Banho: "+find("banho",state.banho).nome,
-    "• Pedras: "+CONFIG.pedra,
+    "• Opção: "+find("banho",state.banho).nome,
+    ...(state.banho==="prata"?["• Pedras: "+CONFIG.pedra]:[]),
     "• Corrente: "+CONFIG.corrente,
     "• Valor: "+brl(total())].join("\n");
 }
 function update(){
   const n=letras(state.nome),t=total(),p=`ou ${CONFIG.parcelas}x de ${brl(t/CONFIG.parcelas)} sem juros`;
+  $("inclPedra").hidden=state.banho!=="prata";
   $("count").textContent=`${n} de ${CONFIG.maxLetras} letras`;
   $("total").textContent=$("total2").textContent=brl(t);
   $("parc").textContent=$("parc2").textContent=p;
@@ -432,60 +424,12 @@ function capsule([x1,y1,x2,y2,bw]){
   return new THREE.Shape(pts);
 }
 
-let building=0,close=false;
-const zoomBtn=document.getElementById("zoom");
-zoomBtn.addEventListener("click",()=>{close=!close;zoomBtn.textContent=close?"Ver peça inteira":"Ver de perto";zoomBtn.setAttribute("aria-pressed",String(close));build.fit?.();ptCam()});
-
-/* ---- foto realista: path tracing no próprio navegador (luz rebatendo e atravessando as pedras de verdade) ---- */
-const photoBtn=document.getElementById("photo"),PHOTO_SAMPLES=120;let photo=null;
-function ptCam(){if(photo){photo.pt.updateCamera();photo.t=performance.now()}}
-if(renderer.capabilities.isWebGL2)photoBtn.hidden=false;
-function stopPhoto(msg){
-  if(photo){try{photo.pt.dispose()}catch(e){/* dispose da 0.0.23 tem um bug no quad final; o resto já foi liberado */}photo.ps.traverse(o=>{if(o.userData.own)o.geometry.dispose()});photo=null}
-  photoBtn.textContent="Foto realista";photoBtn.classList.remove("on");photoBtn.setAttribute("aria-pressed","false");photoBtn.disabled=false;
-  stage.classList.remove("photo");status.textContent=msg||"";if(msg)setTimeout(()=>{if(status.textContent===msg)status.textContent=""},5000);
-}
-async function startPhoto(){
-  photoBtn.disabled=true;status.textContent="Montando o estúdio…";
-  try{
-    const [{WebGLPathTracer},{mergeGeometries}]=await Promise.all([import("three-gpu-pathtracer"),import("three/addons/utils/BufferGeometryUtils.js")]);
-    root.updateMatrixWorld(true);
-    const ps=new THREE.Scene();ps.environment=ENV;ps.add(key.clone(),rim.clone());
-    const mm=new THREE.Matrix4();
-    root.traverse(o=>{if(!o.isMesh)return;let c;
-      if(o.isInstancedMesh){if(!o.count)return;const parts=[];
-        /* facetas de verdade: sem vértices compartilhados, cada face com a própria normal */
-        const base=o.material.flatShading?o.geometry.toNonIndexed():o.geometry.clone();if(o.material.flatShading)base.computeVertexNormals();
-        for(let i=0;i<o.count;i++){o.getMatrixAt(i,mm);parts.push(base.clone().applyMatrix4(mm.premultiply(o.matrixWorld)))}base.dispose();
-        /* no path tracing a iridescência vira película dourada sobre a pedra: desliga só na foto */
-        const pm=o.material.iridescence?Object.assign(o.material.clone(),{iridescence:0}):o.material;
-        c=new THREE.Mesh(mergeGeometries(parts),pm);c.userData.own=true;parts.forEach(g=>g.dispose())}
-      else if(Array.isArray(o.material)){
-        /* malha com vários materiais (frente/laterais): o path tracer 0.0.23 desalinha os índices quando há muitos grupos,
-           então vira uma malha por material, sem grupos */
-        const g=o.geometry,pos=g.attributes;o.material.forEach((mat,mi)=>{
-          const rs=g.groups.filter(r=>r.materialIndex===mi);if(!rs.length)return;
-          const out=new THREE.BufferGeometry();
-          for(const k in pos){const a=pos[k],n=a.itemSize,arr=new Float32Array(rs.reduce((t,r)=>t+r.count,0)*n);let off=0;
-            for(const r of rs){arr.set(a.array.subarray(r.start*n,(r.start+r.count)*n),off);off+=r.count*n}
-            out.setAttribute(k,new THREE.BufferAttribute(arr,n))}
-          const m=new THREE.Mesh(out,mat);m.userData.own=true;o.matrixWorld.decompose(m.position,m.quaternion,m.scale);ps.add(m)});
-        return}
-      else{c=new THREE.Mesh(o.geometry,o.material);o.matrixWorld.decompose(c.position,c.quaternion,c.scale)}
-      ps.add(c)});
-    const pt=new WebGLPathTracer(renderer);
-    pt.bounces=5;pt.transmissiveBounces=6;pt.filterGlossyFactor=.5;pt.minSamples=1;pt.renderDelay=0;pt.fadeDuration=400;pt.tiles.set(3,3);pt.renderScale=Math.min(1,1.4/renderer.getPixelRatio());
-    pt.setScene(ps,camera);
-    photo={pt,ps,t:performance.now()};
-    photoBtn.textContent="Voltar ao 3D";photoBtn.classList.add("on");photoBtn.setAttribute("aria-pressed","true");photoBtn.disabled=false;stage.classList.add("photo");
-  }catch(err){console.error(err);stopPhoto("A foto realista não roda neste aparelho. Seguimos com o 3D.")}
-}
-photoBtn.addEventListener("click",()=>photo?stopPhoto():startPhoto());
+let building=0;
 async function build(cfg){
   const my=++building,name=(cfg.nome||"").trim();
   if(!name)return;
   const font=await getFont(cfg.fonte);if(my!==building)return;
-  status.textContent="Cravando as pedras…";
+  status.textContent=cfg.banho==="ouro"?"Polindo o ouro…":"Cravando as pedras…";
   await new Promise(r=>setTimeout(r,16));
   const path=font.getPath(name,0,0,100),bb=path.getBoundingBox();
   const {stones,prongs,bridges,left,right}=pave(path,bb);if(my!==building)return;
@@ -495,16 +439,18 @@ async function build(cfg){
   /* perfil arredondado: chanfro em quarto de círculo, como metal polido */
   const DEPTH=4.4,BT=1.5;
   const body=new THREE.ExtrudeGeometry(shapes,{depth:DEPTH,bevelEnabled:true,bevelThickness:BT,bevelSize:1.25,bevelSegments:6,curveSegments:14});
-  const face=cfg.banho==="mix"?METAL.rodio():METAL[cfg.banho==="ouro"?"ouro":cfg.banho==="rodio"?"rodio":"prata"]();
-  const side=cfg.banho==="mix"||cfg.banho==="ouro"?METAL.ouro():face;
+  const ouro=cfg.banho==="ouro",face=METAL[ouro?"ouro":"prata"](),side=face;
   root.add(new THREE.Mesh(body,[face,side]));
 
-  const inst=new THREE.InstancedMesh(stoneGeo,stoneMat(cfg.pedra),stones.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
-  stones.forEach((s,i)=>{e.set(0,0,(i*2.399)%6.28);q.setFromEuler(e);m.compose(new THREE.Vector3(s.x,-s.y,DEPTH+BT-.05*s.r),q,new THREE.Vector3(s.r,s.r,s.r));inst.setMatrixAt(i,m)});
-  root.add(inst);
-  const pm=new THREE.InstancedMesh(prongGeo,face,prongs.length);
-  prongs.forEach((p,i)=>{m.compose(new THREE.Vector3(p.x,-p.y,DEPTH+BT+.08),q.identity(),new THREE.Vector3(PRONG,PRONG,PRONG));pm.setMatrixAt(i,m)});
-  root.add(pm);
+  /* ouro 18k: sem pedras, só o metal polido */
+  if(!ouro){
+    const inst=new THREE.InstancedMesh(stoneGeo,stoneMat(cfg.pedra),stones.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+    stones.forEach((s,i)=>{e.set(0,0,(i*2.399)%6.28);q.setFromEuler(e);m.compose(new THREE.Vector3(s.x,-s.y,DEPTH+BT-.05*s.r),q,new THREE.Vector3(s.r,s.r,s.r));inst.setMatrixAt(i,m)});
+    root.add(inst);
+    const pm=new THREE.InstancedMesh(prongGeo,face,prongs.length);
+    prongs.forEach((p,i)=>{m.compose(new THREE.Vector3(p.x,-p.y,DEPTH+BT+.08),q.identity(),new THREE.Vector3(PRONG,PRONG,PRONG));pm.setMatrixAt(i,m)});
+    root.add(pm);
+  }
 
   /* fecho + corrente veneziana subindo para fora do quadro */
   const w=bb.x2-bb.x1,top=-bb.y1,chain=side===face?face:side,mid=bb.x1+w/2,ends={};
@@ -536,9 +482,6 @@ async function build(cfg){
 
   /* enquadramento: nome no terço de baixo, arco da corrente visível acima */
   const h=bb.y2-bb.y1,fit=()=>{const aspect=stage.clientWidth/stage.clientHeight,tv=2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
-    if(close){/* de perto: fecho direito, elos e pedras da última letra */
-      const p=ends.right.clone().add(root.position).add(new THREE.Vector3(-Math.max(w*.1,18),h*.04,0)),d=Math.max(w*.3,60)/(tv*Math.min(aspect,1));
-      camera.position.set(p.x+d*.18,p.y+d*.1,d);controls.target.copy(p);controls.update();return}
     const spanH=h+w*.36,dist=Math.max((w*1.3)/(tv*aspect),spanH*1.1/tv);
     const cy=w*.36/2-h*.05;camera.position.set(0,cy+dist*.06,dist);controls.target.set(0,cy,0);controls.update()};
   fit();build.fit=fit;
@@ -549,28 +492,18 @@ async function build(cfg){
   stage.classList.add("ready");status.textContent="";
 }
 
-function resize(){const W=stage.clientWidth,H=stage.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();build.fit?.();ptCam()}
+function resize(){const W=stage.clientWidth,H=stage.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();build.fit?.()}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let t0=performance.now(),dragging=false;
 controls.addEventListener("start",()=>dragging=true);controls.addEventListener("end",()=>dragging=false);
-controls.addEventListener("change",()=>ptCam());
 renderer.setAnimationLoop(now=>{
-  if(photo){
-    controls.update();const n=photo.pt.samples;
-    if(n<PHOTO_SAMPLES){photo.pt.renderSample();status.textContent="Revelando a foto · "+Math.min(99,Math.round(n/PHOTO_SAMPLES*100))+"%"}
-    else if(status.textContent)status.textContent="";
-    /* aparelho fraco: depois de compilar, se em 25 s não fechou nem 1 passada, volta ao 3D (só conta com a aba visível) */
-    if(photo.pt.isCompiling||document.hidden)photo.t=now;
-    else if(n<1&&now-photo.t>25000)stopPhoto("Este aparelho é lento para a foto realista. Seguimos com o 3D.");
-    return;
-  }
   if(!still&&!dragging)root.rotation.y=Math.sin((now-t0)/1600)*.32;
   controls.update();renderer.render(scene,camera);
 });
 
 let timer;
-const go=cfg=>{if(photo)stopPhoto();clearTimeout(timer);timer=setTimeout(()=>build(cfg).catch(err=>{status.textContent="Prévia 3D indisponível neste aparelho.";console.error(err)}),220)};
+const go=cfg=>{clearTimeout(timer);timer=setTimeout(()=>build(cfg).catch(err=>{status.textContent="Prévia 3D indisponível neste aparelho.";console.error(err)}),220)};
 addEventListener("oz-change",e=>go(e.detail));
 if(window.OZ)go(window.OZ);
 </script>
