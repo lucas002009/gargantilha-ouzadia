@@ -6,120 +6,123 @@
 <title>Gargantilha com Nome</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
 <style>
-/* VOICE  joalheria: elegante, poucas cores, muito ar, acabamento fino
-   IDEA   a caixa de joias aberta: veludo verde-garrafa com a peça brilhando dentro
-   PICTURE o próprio pingente em 3D, gerado ao vivo a partir do nome digitado, com pavê de pedras
-   COLOUR verde-garrafa (dominante), dourado (apoio), branco quente; noite = mesmo veludo
-   TYPE   Marcellus (títulos, gravado) + Jost (texto)
-   LAYOUT laptop: palco 3D largo à esquerda, painel de escolhas à direita; celular: título, palco, controles, barra fixa de compra */
+/* Identidade visual Ouzadia (manual): clara, luminosa, quente, feminina e acolhedora.
+   COR    60% fundos claros (branco, cinza-pérola) · 30% dourados · 10% preto e marrom-café
+          dourado #E8B145 é a cor-mãe; gradiente assinatura #F4D487 → #EBC461 nas faixas de destaque e no rodapé;
+          sobre dourado, texto em marrom-café #563A02, nunca preto em corpo pequeno
+   TIPO   Poppins (títulos e CTAs; títulos de seção em caixa alta, parte preta e parte dourada) + Roboto (texto)
+   FORMA  pílulas 999px, cards 20px, sombra suave
+   NÃO    verde-garrafa, serifadas clássicas, visual escuro e pesado */
 @font-face{font-family:"F1";src:url(fonts/Pacifico-Regular.ttf) format("truetype");font-display:swap}
-@font-face{font-family:"F2";src:url(fonts/Satisfy-Regular.ttf) format("truetype");font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0a1511);--ink:light-dark(#14201b,#ecefe8);--mute:light-dark(#5b6862,#a3b0a9);--line:light-dark(#dfe2dc,#22352d);--panel:light-dark(#ffffff,#0f2019);--green:#0f3b2e;--green2:#08241b;--gold:#c9a24f;--gold2:light-dark(#8a6a24,#e0c27e);--chip:light-dark(#f3f2ec,#132a21)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--pearl:#F5F5F5;--ink:#000;--mute:#5a5144;--line:#ece6da;
+  --gold:#E8B145;--gold-ui:#EBC461;--gold-lt:#F4D487;--gold-sat:#E3B63F;--gold-dt:#F1C147;--cafe:#563A02;--brown:#7A6739;--brown2:#413824;
+  --grad:linear-gradient(135deg,#F4D487,#EBC461);--shadow:0 10px 30px rgba(86,58,2,.08)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.au{color:var(--gold)}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{position:sticky;top:0;z-index:20;background:var(--green2);color:#f2ecdc}
-header .wrap{display:flex;align-items:center;gap:24px;height:60px}
-.logo{font-family:Marcellus,serif;font-size:24px;letter-spacing:.04em;text-decoration:none;color:#f2ecdc}
-.logo b{color:var(--gold);font-weight:400}
-nav{margin-left:auto;display:flex;gap:20px;overflow-x:auto;white-space:nowrap}
-nav a{text-decoration:none;font-size:15px;opacity:.85;padding:8px 0}
-nav a:hover{opacity:1;color:var(--gold)}
-.first{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding-block:28px 48px}
-.stage{position:sticky;top:76px;align-self:start;height:clamp(420px,74vh,640px);border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#1b5a45 0%,var(--green) 45%,var(--green2) 100%);box-shadow:inset 0 0 0 1px rgba(201,162,79,.35)}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:block;line-height:0}.logo img{height:30px;width:auto}
+nav{margin-left:auto;display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;font:500 14px Poppins,sans-serif;letter-spacing:.02em;padding:8px 0;color:var(--ink)}
+nav a:hover{color:var(--gold)}
+.first{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;padding-block:28px 56px}
+.stage{position:sticky;top:80px;align-self:start;height:clamp(420px,74vh,640px);border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 95% at 50% 30%,#ffffff 0%,#fbf8f2 45%,#f1e9da 100%);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 .stage canvas:active{cursor:grabbing}
 .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
-.fallback span{font:clamp(56px,9vw,120px)/1.1 F1,cursive;background:linear-gradient(180deg,#fff7df,#d9b062 55%,#a77d2d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.fallback span{font:clamp(56px,9vw,120px)/1.1 F1,cursive;background:linear-gradient(180deg,#F4D487,#E8B145 55%,#7A6739);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stage.ready .fallback{display:none}
-.hint{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;justify-content:space-between;gap:12px;color:#e9e2cc;font-size:14px;pointer-events:none}
-.hint b{font-weight:500;color:var(--gold)}
+.hint{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;justify-content:space-between;gap:12px;color:var(--brown2);font-size:14px;pointer-events:none}
+.hint b{font-weight:500;color:var(--cafe)}
 .tools{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
-.zoom{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,162,79,.6);background:rgba(8,36,27,.7);color:#f2ecdc;font:500 14px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
-.incl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--mute)}.incl li{display:flex;gap:10px;align-items:baseline}.incl b{min-width:72px;font-weight:500;color:var(--ink)}
-.zoom:disabled{opacity:.6;cursor:progress}.zoom.on{background:var(--gold);color:var(--green2);border-color:var(--gold)}
+.zoom{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--gold-ui);background:rgba(255,255,255,.88);color:var(--ink);font:600 13px Poppins,sans-serif;letter-spacing:.03em;cursor:pointer;backdrop-filter:blur(4px)}
+.zoom:hover{background:#fff;border-color:var(--gold)}.zoom:focus-visible{outline:2px solid var(--cafe);outline-offset:2px}
+.zoom:disabled{opacity:.6;cursor:progress}.zoom.on{background:var(--grad);color:var(--cafe);border-color:transparent}
+.status{position:absolute;top:16px;left:16px;z-index:2;color:var(--brown2);font-size:14px}
 .stage.photo .status{top:auto;bottom:44px}
-.zoom:hover{border-color:var(--gold);color:#fff}.zoom:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.status{position:absolute;top:14px;left:16px;z-index:2;color:#e9e2cc;font-size:14px}
 .panel{display:flex;flex-direction:column;gap:20px}
-.panel h1{font-size:clamp(32px,3.4vw,44px)}
-.lead{margin:6px 0 0;color:var(--mute)}
+.panel h1{font-size:clamp(30px,3.2vw,42px)}
+.lead{margin:8px 0 0;color:var(--mute)}
 .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.price strong{font:400 clamp(34px,3.6vw,44px)/1 Marcellus,serif;color:var(--gold2);white-space:nowrap}
+.price strong{font:700 clamp(32px,3.4vw,42px)/1 Poppins,sans-serif;color:var(--ink);white-space:nowrap}
 .price span{color:var(--mute);white-space:nowrap}
 fieldset{border:0;margin:0;padding:0}
-legend,.lbl{font-weight:600;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;width:100%}
-legend em,.lbl em{font-style:normal;font-weight:400;color:var(--mute)}
-.name{width:100%;font:500 20px Jost,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
-.name:focus{outline:none;border-color:var(--gold)}
-.err{color:#c0392b;font-size:14px;min-height:20px;margin-top:4px}
+legend,.lbl{font:600 14px Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;width:100%}
+legend em,.lbl em{font:400 14px Roboto,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+.name{width:100%;font:500 20px Poppins,sans-serif;padding:12px 20px;border:1.5px solid var(--line);border-radius:999px;background:var(--pearl);color:var(--ink)}
+.name:focus{outline:none;border-color:var(--gold);background:#fff}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-top:4px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{position:relative}
 .opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opts .o{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);font-size:15px;line-height:1.2;cursor:pointer}
-.opts .o small{display:block;color:var(--mute);font-size:13px}
-.opts input:checked+.o{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--chip)}
-.opts input:focus-visible+.o{outline:2px solid var(--gold);outline-offset:2px}
-.sw{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.12)}
+.opts .o{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 18px 8px 10px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px;line-height:1.2;cursor:pointer}
+.opts input:checked+.o{border-color:var(--gold);background:#FFF8E8;box-shadow:0 0 0 1px var(--gold) inset}
+.opts input:focus-visible+.o{outline:2px solid var(--cafe);outline-offset:2px}
+.sw{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.08)}
 .s-prata{background:radial-gradient(circle at 35% 30%,#fff,#b9bec4 60%,#8d939a)}
 .s-rodio{background:radial-gradient(circle at 35% 30%,#fff,#e2e7ee 55%,#a9b3bf)}
-.s-mix{background:linear-gradient(135deg,#f4d48e 0 50%,#e6ebf1 50%)}
-.s-ouro{background:radial-gradient(circle at 35% 30%,#fff4cf,#e0b55c 55%,#a87a2a)}
-.ff{font-size:26px;line-height:1}
-.f1{font-family:F1,cursive}.f2{font-family:F2,cursive}
-.gem{width:24px;height:24px;flex:none}
+.s-ouro{background:radial-gradient(circle at 35% 30%,#fff4cf,#E8B145 55%,#a87a2a)}
+.incl{list-style:none;margin:0;padding:14px 18px;display:grid;gap:8px;font-size:15px;color:var(--mute);background:var(--pearl);border-radius:20px}
+.incl li{display:flex;gap:10px;align-items:baseline}.incl b{min-width:78px;font:600 13px Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cafe)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;font:600 16px Jost,sans-serif;text-decoration:none;cursor:pointer}
-.btn.main{background:var(--gold);color:#1b1407;flex:1}
-.btn.main:hover{filter:brightness(1.06)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:600 15px Poppins,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--gold-ui);color:var(--ink);flex:1}
+.btn.main:hover{background:var(--gold)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--gold-ui)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn:focus-visible{outline:2px solid var(--cafe);outline-offset:3px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px;color:var(--mute)}
-.facts div{border-top:1px solid var(--line);padding-top:8px}
-.facts b{display:block;color:var(--ink);font-weight:600;font-size:15px}
-.note{font-size:13px;color:var(--mute);margin:0}
-.band{padding-block:clamp(40px,5vw,72px)}
-.dark{background:var(--green);color:#efe9d8}
-.dark h2{color:#f6efda}
-h2{font-size:clamp(30px,3vw,40px);margin-bottom:24px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}
-.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.facts div{border-top:2px solid var(--gold-lt);padding-top:8px}
+.facts b{display:block;color:var(--ink);font:600 15px Poppins,sans-serif}
+.band{padding-block:clamp(44px,5vw,76px)}
+.hl{background:var(--grad);color:var(--cafe)}
+h2{font-size:clamp(26px,2.8vw,36px);text-transform:uppercase;letter-spacing:.01em;margin-bottom:28px}
+.hl h2{color:var(--cafe)}.hl h2 .au{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:rgba(255,255,255,.55);border-radius:20px;padding:20px}
 .steps svg{width:52px;height:52px}
-.steps h3{font-size:21px;margin-bottom:4px}
-.steps p{margin:0;opacity:.85}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
 .spec{width:100%;border-collapse:collapse;font-size:15px}
-.spec td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.spec td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.spec td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:first-child{color:var(--brown);font-weight:500;width:40%;padding-right:12px}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cmp div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.cmp h3{font-size:20px;margin-bottom:6px}
+.cmp div{background:var(--pearl);border-radius:20px;padding:20px}
+.cmp h3{font-size:17px;margin-bottom:6px}
 .cmp p{margin:0;font-size:15px;color:var(--mute)}
-ul.care{padding-left:18px;margin:16px 0 0;color:var(--mute)}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:outside}
-details p{margin:8px 0 0;color:var(--mute);max-width:70ch}
-footer{background:var(--green2);color:#d9d2bd;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;padding-block:32px}
+.two h3.sub{font-size:17px;text-transform:uppercase;letter-spacing:.03em;margin-top:32px}
+ul.care{padding-left:18px;margin:12px 0 0;color:var(--mute)}
+.faq{display:grid;gap:10px}
+details{background:var(--pearl);border-radius:20px;padding:16px 22px}
+summary{cursor:pointer;font:600 16px Poppins,sans-serif;list-style-position:outside}
+summary::marker{color:var(--gold)}
+details p{margin:8px 0 0;color:var(--mute);max-width:75ch}
+footer{background:var(--grad);color:var(--cafe);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;padding-block:36px}
+footer img{height:30px;width:auto;display:block;margin-bottom:8px}
+footer .tag{font:600 12px Poppins,sans-serif;letter-spacing:.28em;text-transform:uppercase}
 .buybar{display:none}
 @media(max-width:900px){.first{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;height:400px}.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}
-.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:12px;align-items:center;padding:10px max(16px,env(safe-area-inset-left));background:var(--green2);color:#f2ecdc;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
-.buybar strong{font:400 24px Marcellus,serif;color:var(--gold);white-space:nowrap}.buybar small{display:block;font-size:13px;opacity:.8;white-space:nowrap}.buybar .btn{margin-left:auto;min-height:46px;flex:none}
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:12px;align-items:center;padding:10px max(16px,env(safe-area-inset-left));background:#fff;box-shadow:0 -8px 24px rgba(86,58,2,.12)}
+.buybar strong{font:700 22px Poppins,sans-serif;white-space:nowrap}.buybar small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}.buybar .btn{margin-left:auto;min-height:46px;flex:none}
 body{padding-bottom:70px}.panel h1{order:-1}}
 @media(max-width:600px){nav{display:none}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp{grid-template-columns:minmax(0,1fr)}.stage{height:340px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#monte">Ouza<b>dia</b></a>
+<header><div class="wrap"><a class="logo" href="#monte" aria-label="ouzadia, início"><img src="img/logo-dourado.png" alt="ouzadia" width="720" height="146"></a>
 <nav><a href="#monte">Monte a sua</a><a href="#como">Como funciona</a><a href="#detalhes">Detalhes</a><a href="#duvidas">Dúvidas</a></nav></div></header>
 
 <main>
@@ -133,7 +136,7 @@ body{padding-bottom:70px}.panel h1{order:-1}}
 
   <div class="panel">
     <div>
-      <h1>Gargantilha com o seu nome</h1>
+      <h1>Gargantilha <span class="au">com o seu nome</span></h1>
       <p class="lead">Nome manuscrito de até 12 letras, cravejado de moissanite, numa peça única com corrente veneziana. Digite e veja a joia pronta em 3D antes de pedir.</p>
     </div>
     <div class="price"><strong id="total">R$ 0</strong><span id="parc">ou 7x sem juros</span></div>
@@ -152,18 +155,18 @@ body{padding-bottom:70px}.panel h1{order:-1}}
   </div>
 </section>
 
-<section id="como" class="band dark"><div class="wrap">
-  <h2>Como funciona</h2>
+<section id="como" class="band hl"><div class="wrap">
+  <h2>Como <span class="au">funciona</span></h2>
   <ol class="steps">
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#c9a24f"/><path d="M15 33c4-10 8-14 11-14s2 6-1 9 7-9 9-9-2 9 2 9" fill="none" stroke="#f3e4b8" stroke-width="2.4" stroke-linecap="round"/></svg><div><h3>Escreva o nome</h3><p>Até 12 letras, com acentos. A prévia em 3D muda na hora, com as letras ligadas e as pedras no lugar.</p></div></li>
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#c9a24f"/><circle cx="19" cy="24" r="7" fill="#e6ebf1"/><circle cx="33" cy="24" r="7" fill="#e0b55c"/><path d="M19 36l7-6 7 6" fill="none" stroke="#f3e4b8" stroke-width="2"/></svg><div><h3>Escolha o acabamento</h3><p>Prata pura, banho de ródio ou banho de ouro 18k. Sempre com moissanites e corrente veneziana de 45 cm, ajustável para 40 cm.</p></div></li>
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#c9a24f"/><path d="M16 35l2-6a11 11 0 1 1 4 4z" fill="none" stroke="#f3e4b8" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 22c1 4 3 6 7 7" stroke="#c9a24f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><h3>Envie pelo WhatsApp</h3><p>O pedido chega montado. Mandamos a arte final para você aprovar e só então a peça vai para a bancada.</p></div></li>
+    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#563A02"/><path d="M15 33c4-10 8-14 11-14s2 6-1 9 7-9 9-9-2 9 2 9" fill="none" stroke="#563A02" stroke-width="2.4" stroke-linecap="round"/></svg><div><h3>Escreva o nome</h3><p>Até 12 letras, com acentos. A prévia em 3D muda na hora, com as letras ligadas e as pedras no lugar.</p></div></li>
+    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#563A02"/><circle cx="19" cy="24" r="7" fill="#fff"/><circle cx="33" cy="24" r="7" fill="#E8B145" stroke="#563A02"/><path d="M19 36l7-6 7 6" fill="none" stroke="#563A02" stroke-width="2"/></svg><div><h3>Escolha o acabamento</h3><p>Prata pura, banho de ródio ou banho de ouro 18k. Sempre com moissanites e corrente veneziana de 45 cm, ajustável para 40 cm.</p></div></li>
+    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#563A02"/><path d="M16 35l2-6a11 11 0 1 1 4 4z" fill="none" stroke="#563A02" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 22c1 4 3 6 7 7" stroke="#563A02" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><h3>Envie pelo WhatsApp</h3><p>O pedido chega montado. Mandamos a arte final para você aprovar e só então a peça vai para a bancada.</p></div></li>
   </ol>
 </div></section>
 
 <section id="detalhes" class="band"><div class="wrap two">
   <div>
-    <h2>Detalhes da peça</h2>
+    <h2>Detalhes <span class="au">da peça</span></h2>
     <table class="spec"><tbody>
       <tr><td>Metal</td><td>Prata 925 legítima</td></tr>
       <tr><td>Construção</td><td>peça única: todas as letras ligadas; pingos e acentos soldados à letra</td></tr>
@@ -176,26 +179,26 @@ body{padding-bottom:70px}.panel h1{order:-1}}
     </tbody></table>
   </div>
   <div>
-    <h2>Por que moissanite?</h2>
+    <h2>Por que <span class="au">moissanite?</span></h2>
     <div class="cmp">
       <div><h3>Brilho</h3><p>Índice de refração maior que o do diamante: mais fogo e brilho colorido.</p></div>
       <div><h3>Certificada</h3><p>Muito dura e durável. Cada peça acompanha certificado de autenticidade GRA.</p></div>
     </div>
-    <h3 style="font-size:21px;margin-top:28px">Cuidados</h3>
+    <h3 class="sub">Cuidados</h3>
     <ul class="care"><li>Tire para dormir, tomar banho, nadar e treinar.</li><li>Perfume e creme primeiro, joia depois.</li><li>Guarde seca e separada, de preferência no saquinho.</li><li>Limpe com flanela macia, sem produtos abrasivos.</li></ul>
   </div>
 </div></section>
 
 <section id="duvidas" class="band" style="padding-top:0"><div class="wrap">
-  <h2>Dúvidas frequentes</h2>
+  <h2>Dúvidas <span class="au">frequentes</span></h2><div class="faq">
   <details open><summary>Posso usar acento ou apelido?</summary><p>Sim. Acentos e cedilha saem normalmente. O preço vale para nomes de até 12 letras; acima disso, chame no WhatsApp para um novo orçamento.</p></details>
   <details><summary>A peça fica exatamente igual à prévia?</summary><p>A prévia mostra o desenho, a proporção e o acabamento. A distribuição final das pedras é ajustada pelo cravador, e a arte é enviada para sua aprovação antes da produção.</p></details>
   <details><summary>Qual a diferença entre o banho de ródio e o de ouro 18k?</summary><p>O ródio deixa a peça num prateado mais frio e sofisticado, e aumenta a resistência a escurecer. No ouro 18k a peça inteira fica dourada.</p></details>
   <details><summary>Posso cancelar depois de pedir?</summary><p>Até a aprovação da arte e antes do pagamento, sim. Depois que a peça entra em produção, ela é única, feita para você, e não há troca por arrependimento.</p></details>
-</div></section>
+</div></div></section>
 </main>
 
-<footer><div class="wrap"><div><span class="logo">Ouza<b>dia</b></span><br>Joias · São Luís, MA</div><div>Atendimento pelo WhatsApp<br>Enviamos para todo o Brasil</div></div></footer>
+<footer><div class="wrap"><div><img src="img/logo-cafe.png" alt="ouzadia" width="720" height="146"><span class="tag">Beleza em essência</span><br>São Luís · MA · desde 1998</div><div>Atendimento pelo WhatsApp<br>Enviamos para todo o Brasil</div></div></footer>
 
 <div class="buybar"><div><strong id="total2">R$ 0</strong><small id="parc2"></small></div><a class="btn main" id="wa2" href="#" target="_blank" rel="noopener">Pedir</a></div>
 
@@ -300,7 +303,7 @@ const ENV=(()=>{const W=1024,H=512,a=new Float32Array(W*H*4),D=Math.PI/180;
     [118,30,2.2,2.2,40,[1,1,1]],[62,26,2,2,40,[1,1,1]],[96,62,2,2,34,[1,1,1]],[78,-6,1.8,1.8,26,[1,1,1]]];
   const sm=(e0,e1,x)=>{const t=Math.min(Math.max((x-e0)/(e1-e0),0),1);return t*t*(3-2*t)};
   for(let y=0;y<H;y++){const lat=((y+.5)/H-.5)*180;for(let x=0;x<W;x++){const lon=((x+.5)/W)*360-180,i=(y*W+x)*4;
-    const g=.04+.06*Math.max(0,Math.sin(lat*D));let r=g,gg=g,b=g*1.08;
+    const g=.11+.12*Math.max(0,Math.sin(lat*D));let r=g,gg=g,b=g*1.08;
     for(const [lo,la,hw,hh,k,c] of lights){let dl=Math.abs(lon-lo);if(dl>180)dl=360-dl;const f=(1-sm(hw*.8,hw,dl))*(1-sm(hh*.8,hh,Math.abs(lat-la)));if(f>0){r+=k*f*c[0];gg+=k*f*c[1];b+=k*f*c[2]}}
     a[i]=r;a[i+1]=gg;a[i+2]=b;a[i+3]=1}}
   const t=new THREE.DataTexture(a,W,H,THREE.RGBAFormat,THREE.FloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t})();
@@ -454,7 +457,20 @@ async function startPhoto(){
         /* facetas de verdade: sem vértices compartilhados, cada face com a própria normal */
         const base=o.material.flatShading?o.geometry.toNonIndexed():o.geometry.clone();if(o.material.flatShading)base.computeVertexNormals();
         for(let i=0;i<o.count;i++){o.getMatrixAt(i,mm);parts.push(base.clone().applyMatrix4(mm.premultiply(o.matrixWorld)))}base.dispose();
-        c=new THREE.Mesh(mergeGeometries(parts),o.material);c.userData.own=true;parts.forEach(g=>g.dispose())}
+        /* no path tracing a iridescência vira película dourada sobre a pedra: desliga só na foto */
+        const pm=o.material.iridescence?Object.assign(o.material.clone(),{iridescence:0}):o.material;
+        c=new THREE.Mesh(mergeGeometries(parts),pm);c.userData.own=true;parts.forEach(g=>g.dispose())}
+      else if(Array.isArray(o.material)){
+        /* malha com vários materiais (frente/laterais): o path tracer 0.0.23 desalinha os índices quando há muitos grupos,
+           então vira uma malha por material, sem grupos */
+        const g=o.geometry,pos=g.attributes;o.material.forEach((mat,mi)=>{
+          const rs=g.groups.filter(r=>r.materialIndex===mi);if(!rs.length)return;
+          const out=new THREE.BufferGeometry();
+          for(const k in pos){const a=pos[k],n=a.itemSize,arr=new Float32Array(rs.reduce((t,r)=>t+r.count,0)*n);let off=0;
+            for(const r of rs){arr.set(a.array.subarray(r.start*n,(r.start+r.count)*n),off);off+=r.count*n}
+            out.setAttribute(k,new THREE.BufferAttribute(arr,n))}
+          const m=new THREE.Mesh(out,mat);m.userData.own=true;o.matrixWorld.decompose(m.position,m.quaternion,m.scale);ps.add(m)});
+        return}
       else{c=new THREE.Mesh(o.geometry,o.material);o.matrixWorld.decompose(c.position,c.quaternion,c.scale)}
       ps.add(c)});
     const pt=new WebGLPathTracer(renderer);
