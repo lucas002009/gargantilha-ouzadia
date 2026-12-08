@@ -44,6 +44,7 @@ nav a:hover{opacity:1;color:var(--gold)}
 .hint b{font-weight:500;color:var(--gold)}
 .tools{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
 .zoom{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,162,79,.6);background:rgba(8,36,27,.7);color:#f2ecdc;font:500 14px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.incl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--mute)}.incl li{display:flex;gap:10px;align-items:baseline}.incl b{min-width:72px;font-weight:500;color:var(--ink)}
 .zoom:disabled{opacity:.6;cursor:progress}.zoom.on{background:var(--gold);color:var(--green2);border-color:var(--gold)}
 .stage.photo .status{top:auto;bottom:44px}
 .zoom:hover{border-color:var(--gold);color:#fff}.zoom:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -143,14 +144,11 @@ body{padding-bottom:70px}.panel h1{order:-1}}
       <div class="err" id="err" role="status"></div>
     </div>
 
-    <fieldset><legend>Fonte</legend><div class="opts" id="o-fonte"></div></fieldset>
     <fieldset><legend>Banho</legend><div class="opts" id="o-banho"></div></fieldset>
-    <fieldset><legend>Pedras</legend><div class="opts" id="o-pedra"></div></fieldset>
-    <fieldset><legend>Comprimento da corrente</legend><div class="opts" id="o-comp"></div></fieldset>
+    <ul class="incl"><li><b>Pedras</b>moissanite de 1,5 mm com certificado GRA</li><li><b>Corrente</b>veneziana de 45 cm, com extensor para 40 cm</li></ul>
 
     <div class="cta"><a class="btn main" id="wa" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a><button class="btn ghost" id="copy" type="button">Copiar pedido</button></div>
     <div class="facts"><div><b>Prata 925</b>hipoalergênica</div><div><b id="prazo">—</b>produção</div><div><b>Arte aprovada</b>antes de produzir</div></div>
-    <p class="note">Preços, prazo e parcelamento desta página são exemplos para ajustar antes de publicar.</p>
   </div>
 </section>
 
@@ -158,7 +156,7 @@ body{padding-bottom:70px}.panel h1{order:-1}}
   <h2>Como funciona</h2>
   <ol class="steps">
     <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#c9a24f"/><path d="M15 33c4-10 8-14 11-14s2 6-1 9 7-9 9-9-2 9 2 9" fill="none" stroke="#f3e4b8" stroke-width="2.4" stroke-linecap="round"/></svg><div><h3>Escreva o nome</h3><p>Até 12 letras, com acentos. A prévia em 3D muda na hora, com as letras ligadas e as pedras no lugar.</p></div></li>
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#c9a24f"/><circle cx="19" cy="24" r="7" fill="#e6ebf1"/><circle cx="33" cy="24" r="7" fill="#e0b55c"/><path d="M19 36l7-6 7 6" fill="none" stroke="#f3e4b8" stroke-width="2"/></svg><div><h3>Escolha o acabamento</h3><p>Prata, ródio, mix ou ouro 18k. Zircônia ou moissanite. Corrente de 40, 45 ou 50 cm.</p></div></li>
+    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#c9a24f"/><circle cx="19" cy="24" r="7" fill="#e6ebf1"/><circle cx="33" cy="24" r="7" fill="#e0b55c"/><path d="M19 36l7-6 7 6" fill="none" stroke="#f3e4b8" stroke-width="2"/></svg><div><h3>Escolha o acabamento</h3><p>Prata pura, banho de ródio ou banho de ouro 18k. Sempre com moissanites e corrente veneziana de 45 cm, ajustável para 40 cm.</p></div></li>
     <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#c9a24f"/><path d="M16 35l2-6a11 11 0 1 1 4 4z" fill="none" stroke="#f3e4b8" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 22c1 4 3 6 7 7" stroke="#c9a24f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><h3>Envie pelo WhatsApp</h3><p>O pedido chega montado. Mandamos a arte final para você aprovar e só então a peça vai para a bancada.</p></div></li>
   </ol>
 </div></section>
@@ -172,16 +170,16 @@ body{padding-bottom:70px}.panel h1{order:-1}}
       <tr><td>Fecho do pingente</td><td>olhal soldado na primeira e na última letra, com argola de ligação para a corrente</td></tr>
       <tr><td>Altura da letra maiúscula</td><td>cerca de 10 mm</td></tr>
       <tr><td>Largura do nome</td><td id="specW">varia com o nome; a prévia calcula</td></tr>
-      <tr><td>Pedras</td><td>pavê de 1 a 1,5 mm, quantidade conforme o desenho das letras (<span id="specStones">—</span> na prévia)</td></tr>
-      <tr><td>Corrente</td><td>veneziana V12, regulável em 40, 45 ou 50 cm</td></tr>
-      <tr><td>Banho de ouro</td><td>ouro 18k sobre camada de paládio, que protege a prata e ajuda a fixar o ouro</td></tr>
+      <tr><td>Pedras</td><td>moissanites de 1,5 mm, acompanhadas de certificado de autenticidade GRA; quantidade conforme o desenho das letras</td></tr>
+      <tr><td>Corrente</td><td>veneziana, fina e delicada, com 45 cm e elo extensor que permite ajustar para 40 cm</td></tr>
+      <tr><td>Banho</td><td>opcional: ródio ou ouro 18k</td></tr>
     </tbody></table>
   </div>
   <div>
-    <h2>Zircônia ou moissanite?</h2>
+    <h2>Por que moissanite?</h2>
     <div class="cmp">
-      <div><h3>Zircônia</h3><p>Pedra sintética de ótimo brilho, lapidação parecida com a do diamante. Melhor custo-benefício.</p></div>
-      <div><h3>Moissanite</h3><p>Índice de refração maior que o do diamante: mais fogo e brilho colorido. Muito dura e durável.</p></div>
+      <div><h3>Brilho</h3><p>Índice de refração maior que o do diamante: mais fogo e brilho colorido.</p></div>
+      <div><h3>Certificada</h3><p>Muito dura e durável. Cada peça acompanha certificado de autenticidade GRA.</p></div>
     </div>
     <h3 style="font-size:21px;margin-top:28px">Cuidados</h3>
     <ul class="care"><li>Tire para dormir, tomar banho, nadar e treinar.</li><li>Perfume e creme primeiro, joia depois.</li><li>Guarde seca e separada, de preferência no saquinho.</li><li>Limpe com flanela macia, sem produtos abrasivos.</li></ul>
@@ -190,10 +188,10 @@ body{padding-bottom:70px}.panel h1{order:-1}}
 
 <section id="duvidas" class="band" style="padding-top:0"><div class="wrap">
   <h2>Dúvidas frequentes</h2>
-  <details open><summary>Posso usar acento, espaço ou apelido?</summary><p>Sim. Acentos e cedilha saem normalmente, soldados à letra para não soltar. Em nomes com espaço, as duas palavras são unidas por uma ponte de metal, e a peça continua inteira. Espaços não contam como letra. A faixa de preço muda a partir de 6 letras.</p></details>
+  <details open><summary>Posso usar acento ou apelido?</summary><p>Sim. Acentos e cedilha saem normalmente. O preço vale para nomes de até 12 letras; acima disso, chame no WhatsApp para um novo orçamento.</p></details>
   <details><summary>A peça fica exatamente igual à prévia?</summary><p>A prévia mostra o desenho, a proporção e o acabamento. A distribuição final das pedras é ajustada pelo cravador, e a arte é enviada para sua aprovação antes da produção.</p></details>
-  <details><summary>Qual a diferença entre ródio, mix e ouro?</summary><p>O ródio deixa a prata mais branca e resistente a escurecer. No mix, a frente das letras fica em ródio e as laterais e a corrente em ouro. No ouro 18k a peça inteira é dourada.</p></details>
-  <details><summary>Posso cancelar depois de pedir?</summary><p>Até a aprovação da arte, sim. Depois que a peça entra em produção ela é única, feita para você, e não há troca por arrependimento.</p></details>
+  <details><summary>Qual a diferença entre o banho de ródio e o de ouro 18k?</summary><p>O ródio deixa a peça num prateado mais frio e sofisticado, e aumenta a resistência a escurecer. No ouro 18k a peça inteira fica dourada.</p></details>
+  <details><summary>Posso cancelar depois de pedir?</summary><p>Até a aprovação da arte e antes do pagamento, sim. Depois que a peça entra em produção, ela é única, feita para você, e não há troca por arrependimento.</p></details>
 </div></section>
 </main>
 
@@ -207,46 +205,37 @@ body{padding-bottom:70px}.panel h1{order:-1}}
 const CONFIG={
   whatsapp:"",            // ex.: "5598999999999" (vazio = o cliente escolhe o contato)
   parcelas:7,
-  prazo:"15 dias úteis",
+  prazo:"30 dias",         // falta definir: corridos ou úteis
   maxLetras:12,
-  base:[{ate:5,preco:699},{ate:12,preco:799}],
-  fonte:[{id:"f1",nome:"Arredondada",cls:"f1"},{id:"f2",nome:"Caligráfica",cls:"f2"}],
-  banho:[{id:"prata",nome:"Prata",add:0},{id:"rodio",nome:"Ródio",add:0},{id:"mix",nome:"Mix ouro + ródio",add:200},{id:"ouro",nome:"Ouro 18k",add:400}],
-  pedra:[{id:"zirconia",nome:"Zircônia",add:0},{id:"moissanite",nome:"Moissanite",add:450}],
-  comp:[{id:"40",nome:"40 cm"},{id:"45",nome:"45 cm"},{id:"50",nome:"50 cm"}]
+  preco:799,               // preço único para nomes de até 12 letras
+  banho:[{id:"prata",nome:"Prata 925 (sem banho)"},{id:"rodio",nome:"Banho de ródio"},{id:"ouro",nome:"Banho de ouro 18k"}],
+  pedra:"Moissanite 1,5 mm (certificado GRA)",
+  corrente:"Veneziana 45 cm, ajustável para 40 cm"
 };
 const $=id=>document.getElementById(id);
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const gem='<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l3-4h8l3 4-7 10z" fill="#eef5fb" stroke="#8fa3b5"/><path d="M5 9h14M8 5l4 4 4-4M12 9v10" stroke="#8fa3b5" fill="none"/></svg>';
-const gemM='<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#e8f7ff"/><stop offset=".5" stop-color="#fff3fb"/><stop offset="1" stop-color="#f3ffe9"/></linearGradient></defs><path d="M5 9l3-4h8l3 4-7 10z" fill="url(#gm)" stroke="#8fa3b5"/><path d="M5 9h14M8 5l4 4 4-4M12 9v10" stroke="#8fa3b5" fill="none"/></svg>';
-const state={nome:"Helena",fonte:"f1",banho:"ouro",pedra:"moissanite",comp:"45"};
-try{Object.assign(state,JSON.parse(localStorage.getItem("oz-garg")||"{}"))}catch(e){}
+const state={nome:"Helena",banho:"ouro"};
+try{const sv=JSON.parse(localStorage.getItem("oz-garg")||"{}");if(sv.nome)state.nome=sv.nome;if(["prata","rodio","ouro"].includes(sv.banho))state.banho=sv.banho}catch(e){}
+/* fonte, pedra e corrente são fixas: a prévia 3D usa a fonte única e moissanite */
+Object.assign(state,{fonte:"f1",pedra:"moissanite"});
 
 function group(key,list,render){
   $("o-"+key).innerHTML=list.map(o=>`<label><input type="radio" name="${key}" value="${o.id}" ${state[key]===o.id?"checked":""}><span class="o">${render(o)}</span></label>`).join("");
 }
-group("fonte",CONFIG.fonte,o=>`<span class="ff ${o.cls}">Aa</span>${o.nome}`);
-group("banho",CONFIG.banho,o=>`<span class="sw s-${o.id}"></span><span>${o.nome}${o.add?`<small>+ ${brl(o.add)}</small>`:""}</span>`);
-group("pedra",CONFIG.pedra,o=>`${o.id==="moissanite"?gemM:gem}<span>${o.nome}${o.add?`<small>+ ${brl(o.add)}</small>`:""}</span>`);
-group("comp",CONFIG.comp,o=>o.nome);
+group("banho",CONFIG.banho,o=>`<span class="sw s-${o.id}"></span><span>${o.nome}</span>`);
 $("prazo").textContent=CONFIG.prazo;
 $("nm").value=state.nome;
 
 const letras=n=>n.replace(/\s/g,"").length;
 const find=(k,id)=>CONFIG[k].find(o=>o.id===id)||CONFIG[k][0];
-function total(){
-  const n=Math.max(1,letras(state.nome));
-  const tier=CONFIG.base.find(b=>n<=b.ate)||CONFIG.base[CONFIG.base.length-1];
-  return tier.preco+find("banho",state.banho).add+find("pedra",state.pedra).add;
-}
+const total=()=>CONFIG.preco;
 function pedido(){
   return ["Olá! Quero a gargantilha com nome:",
     "• Nome: "+state.nome.trim(),
-    "• Fonte: "+find("fonte",state.fonte).nome,
     "• Banho: "+find("banho",state.banho).nome,
-    "• Pedras: "+find("pedra",state.pedra).nome,
-    "• Corrente: "+find("comp",state.comp).nome,
+    "• Pedras: "+CONFIG.pedra,
+    "• Corrente: "+CONFIG.corrente,
     "• Valor: "+brl(total())].join("\n");
 }
 function update(){
@@ -255,7 +244,7 @@ function update(){
   $("total").textContent=$("total2").textContent=brl(t);
   $("parc").textContent=$("parc2").textContent=p;
   $("fbName").textContent=state.nome.trim()||"Nome";
-  $("fbName").style.fontFamily=state.fonte==="f2"?"F2,cursive":"F1,cursive";
+  $("fbName").style.fontFamily="F1,cursive";
   const ok=n>0;
   const url=(CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}`:"https://wa.me/")+"?text="+encodeURIComponent(pedido());
   for(const a of [$("wa"),$("wa2")]){a.href=ok?url:"#";a.setAttribute("aria-disabled",String(!ok));a.style.opacity=ok?1:.5}
@@ -278,7 +267,7 @@ $("copy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(pedido());$("copy").textContent="Pedido copiado"}catch(e){$("copy").textContent="Não foi possível copiar"}
   setTimeout(()=>$("copy").textContent="Copiar pedido",2200);
 });
-window.OZ_METRICS=m=>{$("widthMm").textContent=m.mm+" mm";$("specW").textContent=`cerca de ${m.mm} mm para “${state.nome.trim()}”`;$("specStones").textContent=m.stones+" pedras"};
+window.OZ_METRICS=m=>{$("widthMm").textContent=m.mm+" mm";$("specW").textContent=`cerca de ${m.mm} mm para “${state.nome.trim()}”`;};
 update();
 }
 </script>
